@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173c32">
+  <meta name="description" content="Hyrcania؛ آرشیو تصویری گونه‌های درختی، درختچه‌ای، علفی، خزه‌ای و قارچ‌های جنگل‌های هیرکانی.">
+  <meta property="og:title" content="Hyrcania | آرشیو تصویری جنگل‌های هیرکانی">
+  <meta property="og:description" content="آرشیو تصویری تنوع زیستی جنگل‌های هیرکانی همراه با اطلاعات مکانی عکس‌ها.">
+  <meta property="og:type" content="website">
+  <title>Hyrcania | آرشیو تصویری جنگل‌های هیرکانی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <div class="hero-topline">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> HYCANIAN FORESTS · BIODIVERSITY ARCHIVE</span>
+        <span class="hero-language">FIELD PHOTO COLLECTION</span>
+      </div>
+      <div class="hero-title-wrap">
+        <p class="hero-kicker">آرشیو تصویری تنوع زیستی هیرکانی</p>
+        <h1>Hyrcania<span>.</span></h1>
+        <p class="hero-description">روایتی تصویری از گونه‌های گیاهی و قارچی جنگل‌های باستانی هیرکانی</p>
+      </div>
+      <div class="hero-bottomline">
+        <span>از جنگل، برای شناخت جنگل</span>
+        <span class="hero-bottom-mark">NATURE · SCIENCE · DOCUMENTATION</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <div class="layout">
+      <aside class="sidebar" aria-label="دسته‌بندی گونه‌ها">
+        <div class="sidebar-brand">
+          <div class="brand-symbol" aria-hidden="true">H</div>
+          <div>
+            <strong>HYRCANIA</strong>
+            <span>SPECIES INDEX</span>
+          </div>
+        </div>
+
+        <div class="sidebar-heading">
+          <span class="sidebar-overline">EXPLORE THE ARCHIVE</span>
+          <h2>دسته‌بندی گونه‌ها</h2>
+        </div>
+
+        <nav class="category-nav">
+          <button class="category-link is-active" type="button" data-category="all" aria-pressed="true">
+            <span class="category-icon">✳</span><span class="category-name">همه تصاویر</span><span class="category-count" data-count="all">۰</span>
+          </button>
+          <button class="category-link" type="button" data-category="trees" aria-pressed="false">
+            <span class="category-icon">♣</span><span class="category-name">درختان</span><span class="category-count" data-count="trees">۰</span>
+          </button>
+          <button class="category-link" type="button" data-category="shrubs" aria-pressed="false">
+            <span class="category-icon">❋</span><span class="category-name">درختچه‌ها</span><span class="category-count" data-count="shrubs">۰</span>
+          </button>
+          <button class="category-link" type="button" data-category="herbs" aria-pressed="false">
+            <span class="category-icon">❧</span><span class="category-name">گیاهان علفی</span><span class="category-count" data-count="herbs">۰</span>
+          </button>
+          <button class="category-link" type="button" data-category="mosses" aria-pressed="false">
+            <span class="category-icon">❦</span><span class="category-name">خزه‌ها</span><span class="category-count" data-count="mosses">۰</span>
+          </button>
+          <button class="category-link" type="button" data-category="fungi" aria-pressed="false">
+            <span class="category-icon">◉</span><span class="category-name">قارچ‌ها</span><span class="category-count" data-count="fungi">۰</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-info">
+          <span class="info-icon" aria-hidden="true">⌖</span>
+          <div>
+            <strong>اطلاعات مکانی تصاویر</strong>
+            <p>در صورت وجود مختصات GPS در اطلاعات EXIF عکس، موقعیت آن به‌صورت خودکار نمایش داده می‌شود.</p>
+          </div>
+        </div>
+        <div class="sidebar-footer">HYRCANIA FIELD ARCHIVE <span>©</span></div>
+      </aside>
+
+      <main class="main-content">
+        <section class="content-heading">
+          <div>
+            <span class="section-overline">DISCOVER THE FLORA & FUNGI</span>
+            <h2>گنجینه تصویری هیرکانی</h2>
+            <p>هر تصویر، یک ثبت مستقل از یک گونه یا نمونه طبیعی است.</p>
+          </div>
+          <div class="archive-total" aria-live="polite">
+            <strong id="totalPosts">۰</strong>
+            <span>تصویر ثبت‌شده</span>
+          </div>
+        </section>
+
+        <section class="toolbar" aria-label="جست‌وجوی تصاویر">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="جست‌وجو بر اساس نام فارسی، علمی یا محل ثبت..." autocomplete="off">
+            <kbd>SEARCH</kbd>
+          </label>
+          <span class="toolbar-hint">برای مشاهده جزئیات، روی تصویر کلیک کنید.</span>
+        </section>
+
+        <section id="postsGrid" class="posts-grid" aria-live="polite" aria-busy="true">
+          <div class="loading-state">در حال بارگذاری آرشیو تصاویر…</div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-brand">Hyrcania<span>.</span></div>
+          <p>آرشیو تصویری گونه‌های زیستی جنگل‌های هیرکانی</p>
+          <span class="footer-note">A VISUAL RECORD OF THE HYRCANIAN FORESTS</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="بستن تصویر">×</button>
+    <img id="lightboxImage" src="" alt="نمای بزرگ تصویر">
+    <div id="lightboxCaption" class="lightbox-caption"></div>
+  </div>
+</body>
+</html>
