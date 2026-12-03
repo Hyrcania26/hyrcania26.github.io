@@ -35,7 +35,6 @@
       </div>
     </div>
   </header>
-
   <div class="page-shell">
     <div class="layout">
       <aside class="sidebar" aria-label="دسته‌بندی گونه‌ها">
@@ -51,7 +50,6 @@
           <span class="sidebar-overline">EXPLORE THE ARCHIVE</span>
           <h2>دسته‌بندی گونه‌ها</h2>
         </div>
-
         <nav class="category-nav">
           <button class="category-link is-active" type="button" data-category="all" aria-pressed="true">
             <span class="category-icon">✳</span><span class="category-name">همه تصاویر</span><span class="category-count" data-count="all">۰</span>
@@ -72,7 +70,6 @@
             <span class="category-icon">◉</span><span class="category-name">قارچ‌ها</span><span class="category-count" data-count="fungi">۰</span>
           </button>
         </nav>
-
         <div class="sidebar-divider"></div>
         <div class="sidebar-info">
           <span class="info-icon" aria-hidden="true">⌖</span>
@@ -83,7 +80,6 @@
         </div>
         <div class="sidebar-footer">HYRCANIA FIELD ARCHIVE <span>©</span></div>
       </aside>
-
       <main class="main-content">
         <section class="content-heading">
           <div>
@@ -96,7 +92,6 @@
             <span>تصویر ثبت‌شده</span>
           </div>
         </section>
-
         <section class="toolbar" aria-label="جست‌وجوی تصاویر">
           <label class="search-box">
             <span class="search-icon" aria-hidden="true">⌕</span>
@@ -105,7 +100,6 @@
           </label>
           <span class="toolbar-hint">برای مشاهده جزئیات، روی تصویر کلیک کنید.</span>
         </section>
-
         <section id="postsGrid" class="posts-grid" aria-live="polite" aria-busy="true">
           <div class="loading-state">در حال بارگذاری آرشیو تصاویر…</div>
         </section>
@@ -118,10 +112,16 @@
       </main>
     </div>
   </div>
-
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button id="lightboxClose" class="lightbox-close" type="button" aria-label="بستن تصویر">×</button>
-    <img id="lightboxImage" src="" alt="نمای بزرگ تصویر">
+
+    <div class="lightbox-tools" role="group" aria-label="کنترل بزرگ‌نمایی">
+      <button id="zoomOut" type="button" aria-label="کوچک‌نمایی" title="کوچک‌نمایی">−</button>
+      <button id="zoomReset" type="button" aria-label="بازگشت به اندازه اولیه" title="اندازه اولیه">100%</button>
+      <button id="zoomIn" type="button" aria-label="بزرگ‌نمایی" title="بزرگ‌نمایی">+</button>
+    </div>
+
+    <img id="lightboxImage" src="" alt="نمای بزرگ تصویر" draggable="false">
     <div id="lightboxCaption" class="lightbox-caption"></div>
   </div>
 </body>
