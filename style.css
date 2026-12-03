@@ -12,7 +12,6 @@
   --gold: #d9b879;
   --shadow: 0 18px 50px rgba(25, 54, 43, .075);
 }
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -24,7 +23,6 @@ body {
 }
 button, input { font: inherit; }
 button { cursor: pointer; }
-
 .hero {
   min-height: 340px;
   position: relative;
@@ -79,7 +77,6 @@ button { cursor: pointer; }
 .hero-description { margin: 14px 0 0; color: rgba(255,255,255,.88); font-size: 15px; }
 .hero-bottomline { border-top: 1px solid rgba(255,255,255,.2); padding-top: 14px; letter-spacing: .4px; direction: rtl; font-size: 11px; }
 .hero-bottom-mark { direction: ltr; font-size: 9px; letter-spacing: 1.5px; }
-
 .page-shell { width: min(1360px, calc(100% - 56px)); margin: 34px auto 0; }
 .layout {
   display: grid;
@@ -127,7 +124,6 @@ button { cursor: pointer; }
 .sidebar-info p { margin: 4px 0 0; color: #849087; font-size: 10px; line-height: 1.9; }
 .sidebar-footer { margin-top: 26px; direction: ltr; text-align: center; color: #a4ada4; font-size: 8px; letter-spacing: 1.4px; }
 .sidebar-footer span { color: var(--gold); }
-
 .main-content { min-width: 0; }
 .content-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 5px 0 22px; border-bottom: 1px solid var(--line); }
 .content-heading h2 { margin: 4px 0 2px; color: var(--forest); font-size: 23px; font-weight: 800; }
@@ -188,11 +184,80 @@ button { cursor: pointer; }
 .site-footer p { margin: 5px 0; color: #8b968c; font-size: 10px; }
 .footer-note { direction: ltr; color: #adb5ac; font: 8px Georgia, serif; letter-spacing: 1.5px; }
 
-.lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 55px 25px 30px; background: rgba(7, 20, 16, .94); }
+/* Lightbox and image zoom controls */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 65px 25px 30px;
+  background: rgba(7, 20, 16, .94);
+  overflow: hidden;
+}
 .lightbox.is-open { display: flex; }
-.lightbox img { max-width: min(1100px, 94vw); max-height: 78vh; object-fit: contain; border-radius: 5px; box-shadow: 0 20px 80px rgba(0,0,0,.35); }
-.lightbox-close { position: absolute; top: 15px; left: 22px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; background: transparent; color: #fff; font-size: 28px; line-height: 1; }
-.lightbox-caption { margin-top: 13px; color: rgba(255,255,255,.78); font-size: 12px; }
+.lightbox img {
+  max-width: min(1100px, 94vw);
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 5px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.35);
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center center;
+  transition: transform .12s ease;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.lightbox.is-zoomed img {
+  cursor: grab;
+  transition: none;
+}
+.lightbox.is-zoomed img:active { cursor: grabbing; }
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  left: 22px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  z-index: 3;
+}
+.lightbox-tools {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  z-index: 3;
+  display: flex;
+  gap: 7px;
+  direction: ltr;
+}
+.lightbox-tools button {
+  min-width: 42px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 7px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.lightbox-tools button:hover { background: rgba(255,255,255,.2); }
+.lightbox-tools button:focus-visible,
+.lightbox-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.lightbox-caption { margin-top: 13px; color: rgba(255,255,255,.78); font-size: 12px; text-align: center; }
 
 @media (max-width: 1120px) {
   .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -241,6 +306,11 @@ button { cursor: pointer; }
   .gps-values { font-size: 9px; }
   .category-pill { font-size: 8px; }
   .post-date { font-size: 8px; }
+  .lightbox { padding: 72px 12px 24px; }
+  .lightbox img { max-width: 96vw; max-height: 78vh; }
+  .lightbox-tools { top: 17px; right: 72px; gap: 5px; }
+  .lightbox-tools button { min-width: 38px; height: 38px; padding: 0 10px; }
+  .lightbox-close { top: 15px; left: 15px; }
 }
 @media (max-width: 430px) {
   .posts-grid { grid-template-columns: 1fr; }
@@ -248,4 +318,5 @@ button { cursor: pointer; }
   .post-description { min-height: 0; }
   .category-nav { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .archive-total span { font-size: 8px; }
+  .lightbox-tools { right: 65px; }
 }
